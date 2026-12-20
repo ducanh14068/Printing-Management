@@ -1,0 +1,17 @@
+# Render Blueprint – bản chạy thử miễn phí
+services:
+  - type: web
+    name: quanly-tiem-in
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /
+    envVars:
+      - key: SA_PASSWORD
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: DATA_DIR
+        value: /tmp/data
