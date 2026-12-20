@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quản trị cho thuê</title>
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"</script>
+</head>
+<body>
+<div id="login" class="login hidden">
+  <form id="lf"><h1>Quản trị cho thuê</h1><p>Dành cho nhà cung cấp phần mềm</p>
+    <label class="f"><span>Mật khẩu quản trị</span><input class="inp" type="password" name="password" required autocomplete="current-password"></label>
+    <div class="err" id="le"></div><button class="btn pri lg" style="width:100%">Đăng nhập</button></form>
+</div>
+<div id="app" class="hidden">
+  <header class="top"><div class="brand">Quản trị cho thuê<small>Super admin</small></div><nav class="menu"></nav>
+    <div class="userbox"><button class="btn sm" id="out">Thoát</button></div></header>
+  <main>
+    <div class="toolbar"><h2>Các tiệm đang thuê</h2><input class="inp" id="q" placeholder="Tìm mã, tên, SĐT" style="width:240px">
+      <span class="grow"></span><span class="mute" id="n"></span><button class="btn pri" id="add">+ Tạo tiệm mới</button></div>
+    <div class="kpis" id="k"></div>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Mã tiệm</th><th>Tên tiệm</th><th>SĐT</th><th>Gói</th><th>Hết hạn</th><th class="r">NV</th><th class="r">Hoá đơn</th><th>HĐ gần nhất</th><th>Trạng thái</th></tr></thead><tbody id="b"></tbody></table></div>
+  </main>
+</div>
+<div id="toast"></div>
+<script src="/admin.js" defer></script>
+</body>
+</html>

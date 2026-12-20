@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản lý tiệm in</title>
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<div id="login" class="login hidden">
+  <div class="bg-orbs"><i></i><i></i><i></i></div>
+  <section class="hero">
+    <div class="logo"><span class="logo-mark">P</span> PrintShop<b>Pro</b></div>
+    <h1 class="hero-title">Quản lý tiệm in<br><span class="grad-text">nhanh, gọn, chuyên nghiệp</span></h1>
+    <p class="hero-sub">Bán hàng, thu tiền QR, in hoá đơn, chấm công và thống kê doanh thu trên một màn hình. Dùng được trên máy tính, máy tính bảng và điện thoại.</p>
+    <ul class="feat">
+      <li style="--d:.1s"><span>⚡</span><div><b>Bán hàng siêu tốc</b><small>Gõ tên, Enter, nhập số lượng. Xong một hoá đơn trong vài giây.</small></div></li>
+      <li style="--d:.2s"><span>📱</span><div><b>Thu tiền bằng QR</b><small>Tự tạo mã VietQR đúng số tiền cho từng hoá đơn.</small></div></li>
+      <li style="--d:.3s"><span>📊</span><div><b>Thống kê trực quan</b><small>Doanh thu theo ngày, nhân viên, hàng bán chạy.</small></div></li>
+      <li style="--d:.4s"><span>👥</span><div><b>Phân quyền nhân viên</b><small>Chủ tiệm, thu ngân, nhân viên và chấm công vào ra ca.</small></div></li>
+    </ul>
+    <div class="hero-stats"><div><b>24/7</b><small>Truy cập mọi nơi</small></div><div><b>80mm</b><small>In hoá đơn nhiệt</small></div><div><b>Excel</b><small>Nhập, xuất dữ liệu</small></div></div>
+  </section>
+  <section class="auth">
+    <form id="loginForm" class="glass" autocomplete="on">
+      <h2>Chào mừng trở lại 👋</h2>
+      <p class="mute">Đăng nhập để bắt đầu bán hàng</p>
+      <label class="f fl"><input class="inp" name="shop" required autocomplete="organization" placeholder=" "><span>Mã tiệm</span></label>
+      <label class="f fl"><input class="inp" name="username" required autocomplete="username" placeholder=" "><span>Tên đăng nhập</span></label>
+      <label class="f fl"><input class="inp" name="password" type="password" required autocomplete="current-password" placeholder=" "><span>Mật khẩu</span><button type="button" class="eye" tabindex="-1" title="Hiện mật khẩu">👁</button></label>
+      <div class="err" id="loginErr"></div>
+      <button class="btn pri lg shine" style="width:100%">Đăng nhập</button>
+      <p class="c hidden" id="toSignup" style="margin:18px 0 0">Chưa có tài khoản? <a href="#" id="goSignup">Đăng ký dùng thử</a></p>
+    </form>
+    <form id="signupForm" class="glass hidden" autocomplete="on">
+      <h2>Tạo tiệm mới ✨</h2>
+      <p class="mute" id="trialNote">Dùng thử miễn phí, không cần thẻ</p>
+      <label class="f fl"><input class="inp" name="name" required placeholder=" "><span>Tên tiệm *</span></label>
+      <label class="f fl"><input class="inp" name="shop" required placeholder=" " autocomplete="off"><span>Mã tiệm * (dùng khi đăng nhập, không dấu)</span></label>
+      <div class="grid2">
+        <label class="f fl"><input class="inp" name="owner_name" autocomplete="name" placeholder=" "><span>Họ tên chủ tiệm</span></label>
+        <label class="f fl"><input class="inp" name="phone" required inputmode="tel" autocomplete="tel" placeholder=" "><span>Số điện thoại *</span></label>
+      </div>
+      <div class="grid2">
+        <label class="f fl"><input class="inp" name="username" required value="admin" autocomplete="username" placeholder=" "><span>Tên đăng nhập *</span></label>
+        <label class="f fl"><input class="inp" name="password" type="password" required minlength="6" autocomplete="new-password" placeholder=" "><span>Mật khẩu * (≥ 6 ký tự)</span></label>
+      </div>
+      <div class="err" id="signupErr"></div>
+      <button class="btn acc lg shine" style="width:100%">Tạo tiệm và vào dùng</button>
+      <p class="c" style="margin:18px 0 0">Đã có tài khoản? <a href="#" id="goLogin">Đăng nhập</a></p>
+    </form>
+    <button type="button" class="theme-btn floating" data-theme-toggle title="Đổi giao diện sáng/tối"></button>
+  </section>
+</div>
+
+<div id="app" class="shell hidden">
+  <aside class="side" id="side">
+    <div class="side-hd">
+      <span class="logo-mark">P</span>
+      <div class="brand" id="brand"></div>
+    </div>
+    <nav class="menu" id="menu"></nav>
+    <div class="side-ft">
+      <button class="btn ghost sm" id="btnCollapse" title="Thu gọn menu"><span class="ic">⇤</span><span class="lb">Thu gọn</span></button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <button class="btn ghost icon" id="btnMenu" title="Menu">☰</button>
+      <div class="crumb" id="crumb"></div>
+      <span class="grow"></span>
+      <div class="clock" id="clock"></div>
+      <button class="btn sm" id="btnCheck" title="Chấm công vào / ra">Vào ca</button>
+      <button type="button" class="theme-btn" data-theme-toggle title="Đổi giao diện sáng/tối"></button>
+      <div class="me"><span class="avatar" id="avatar"></span><span id="who"></span></div>
+      <button class="btn ghost sm" id="btnLogout" title="Đăng xuất">⏻ Thoát</button>
+    </header>
+    <div id="expire" class="expire hidden"></div>
+    <main id="view"></main>
+  </div>
+  <div class="side-mask" id="sideMask"></div>
+</div>
+<div id="toast"></div>
+
+<script src="/vendor/chart.umd.min.js" defer></script>
+<script src="/vendor/xlsx.full.min.js" defer></script>
+<script src="/app.js" defer></script>
+</body>
+</html>
